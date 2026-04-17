@@ -1,0 +1,34 @@
+package com.example.FoodOrderApplication.service;
+
+import com.example.FoodOrderApplication.repository.ReportRepository;
+import lombok.RequiredArgsConstructor;
+
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDate;
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class ReportService {
+    private final ReportRepository reportRepository;
+
+    @PreAuthorize("hasRole('ADMIN')")
+    public List<Object[]> getAllOrders(LocalDate startDate, LocalDate endDate){
+        if (startDate == null || endDate == null) {
+            return reportRepository.getFullSalesReport();
+        } else {
+            return reportRepository.getSalesReportByDate(startDate, endDate);
+        }
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    public List<Object[]> getTopProducts(LocalDate startDate, LocalDate endDate){
+        if (startDate == null || endDate == null) {
+            return reportRepository.getFullTopMenuReport();
+        } else {
+            return reportRepository.getTopMenuReportByDate(startDate, endDate);
+        }
+    }
+}
